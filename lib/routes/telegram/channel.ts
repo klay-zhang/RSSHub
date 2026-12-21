@@ -258,6 +258,9 @@ async function handler(ctx) {
         const $elem = $(elem);
         const href = $elem.attr('href');
         href && $elem.attr('href', href.replaceAll('&amp;', '&'));
+
+        // Remove JavaScript confirmation handler
+        $elem.removeAttr('onclick');
     });
 
     !showHashtagAsHyperlink &&
